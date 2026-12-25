@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050712" />
+  <meta name="description" content="Neon Vanguard — Fast-paced neon cyberpunk arcade shooter built for mobile play and offline installation." />
+
+  <!-- iOS PWA Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Neon Vanguard" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <!-- Standard PWA Manifest -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+
+  <title>Neon Vanguard — Cyber Arcade Shooter</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="gameCanvas" aria-label="Neon Vanguard game canvas"></canvas>
+
+  <!-- In-Game HUD -->
+  <header id="hud" class="hud hidden">
+    <div class="hud-top">
+      <div class="hud-score-wrap">
+        <div class="hud-label">SCORE</div>
+        <div class="hud-score-row">
+          <span id="hudScore" class="hud-score">0</span>
+          <span id="hudCombo" class="hud-combo"></span>
+        </div>
+      </div>
+
+      <div class="hud-center-meta">
+        <span id="hudWave" class="pill pill-cyan">W1</span>
+        <span id="hudWeapon" class="pill pill-pink">LV.1</span>
+      </div>
+
+      <div class="hud-actions">
+        <button id="muteBtn" class="icon-btn" aria-label="Toggle Sound">🔊</button>
+        <button id="pauseBtn" class="icon-btn" aria-label="Pause Game">❚❚</button>
+      </div>
+    </div>
+
+    <div class="hud-bars">
+      <div class="hp-track" aria-label="Hull integrity">
+        <div id="hudHpFill" class="hp-fill" style="width: 100%"></div>
+      </div>
+      <div id="hudShields" class="shield-pips" aria-label="Shield charges"></div>
+    </div>
+  </header>
+
+  <!-- Boss Health Bar -->
+  <div id="bossHud" class="boss-hud hidden">
+    <div id="bossName" class="boss-name">CYBER HYDRA</div>
+    <div class="boss-hp-track">
+      <div id="bossHpFill" class="boss-hp-fill"></div>
+    </div>
+  </div>
+
+  <!-- Wave / Boss Banner -->
+  <div id="waveBanner" class="wave-banner hidden">WAVE 1</div>
+
+  <!-- Thumb EMP Button -->
+  <button id="empBtn" class="emp-btn hidden" aria-label="Trigger EMP Nova">
+    <span class="emp-label">EMP</span>
+    <span id="empCount" class="emp-count">2</span>
+  </button>
+
+  <!-- Title Screen Overlay -->
+  <section id="titleOverlay" class="overlay">
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge-dot"></span>
+        <span>CYBER ARCADE SHOOTER</span>
+      </div>
+      <h1 class="game-title">NEON<br /><span>VANGUARD</span></h1>
+      <p class="subtitle">Drag anywhere to pilot. Auto-fire engaged. Double-tap or hit EMP to clear the screen.</p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">BEST SCORE</span>
+          <strong id="bestScoreTitle" class="stat-val">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">BEST WAVE</span>
+          <strong id="bestWaveTitle" class="stat-val">Wave 1</strong>
+        </div>
+      </div>
+
+      <button id="startBtn" class="btn btn-primary">LAUNCH MISSION</button>
+      <button id="installBtn" class="btn btn-secondary">INSTALL ON PHONE</button>
+
+      <div class="legend">
+        <span><b class="c-cyan">W</b> Weapon</span>
+        <span><b class="c-green">S</b> Shield</span>
+        <span><b class="c-gold">O</b> Overdrive</span>
+        <span><b class="c-pink">E</b> EMP</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pause Overlay -->
+  <section id="pauseOverlay" class="overlay hidden">
+    <div class="card card-compact">
+      <h2 class="modal-title">PAUSED</h2>
+      <p class="subtitle">Systems standing by.</p>
+      <button id="resumeBtn" class="btn btn-primary">RESUME</button>
+      <button id="restartBtn" class="btn btn-secondary">RESTART</button>
+      <button id="homeBtn" class="btn btn-ghost">MAIN MENU</button>
+    </div>
+  </section>
+
+  <!-- Game Over Overlay -->
+  <section id="gameOverOverlay" class="overlay hidden">
+    <div class="card card-compact">
+      <div id="newRecordBadge" class="record-badge hidden">★ NEW HIGH SCORE ★</div>
+      <h2 class="modal-title danger">HULL BREACHED</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">SCORE</span>
+          <strong id="finalScore" class="stat-val">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">WAVE</span>
+          <strong id="finalWave" class="stat-val">Wave 1</strong>
+        </div>
+      </div>
+      <div class="best-line">All-Time Best: <strong id="finalBest">0</strong></div>
+      <button id="playAgainBtn" class="btn btn-primary">PLAY AGAIN</button>
+    </div>
+  </section>
+
+  <!-- Install Guide Modal (for iOS / Manual install) -->
+  <section id="installModal" class="overlay hidden">
+    <div class="card card-compact">
+      <h2 class="modal-title">INSTALL ON PHONE</h2>
+      <p id="installGuideText" class="subtitle"></p>
+      <button id="closeInstallModal" class="btn btn-primary">GOT IT</button>
+    </div>
+  </section>
+
+  <script src="./js/audio.js"></script>
+  <script src="./js/pwa.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>
