@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#141b3d"/>
+      <stop offset="65%" stop-color="#080b1d"/>
+      <stop offset="100%" stop-color="#040611"/>
+    </radialGradient>
+    <linearGradient id="ship" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6fffe9"/>
+      <stop offset="50%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#7c4dff"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2a85"/>
+      <stop offset="100%" stop-color="#7c4dff"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g stroke="#00e5ff" stroke-opacity="0.16" stroke-width="2">
+    <line x1="0" y1="128" x2="512" y2="128"/>
+    <line x1="0" y1="256" x2="512" y2="256"/>
+    <line x1="0" y1="384" x2="512" y2="384"/>
+    <line x1="128" y1="0" x2="128" y2="512"/>
+    <line x1="256" y1="0" x2="256" y2="512"/>
+    <line x1="384" y1="0" x2="384" y2="512"/>
+  </g>
+  <circle cx="256" cy="256" r="185" fill="none" stroke="#ff2a85" stroke-width="6" stroke-opacity="0.45" filter="url(#glow)"/>
+  <!-- Engine thruster -->
+  <polygon points="236,360 256,435 276,360" fill="#ff2a85" filter="url(#glow)"/>
+  <polygon points="244,360 256,410 268,360" fill="#fff59d"/>
+  <!-- Outer wings -->
+  <polygon points="256,155 112,336 184,352 256,282 328,352 400,336" fill="url(#wing)" filter="url(#glow)"/>
+  <!-- Main hull -->
+  <polygon points="256,88 192,330 256,368 320,330" fill="url(#ship)" filter="url(#glow)"/>
+  <!-- Cockpit -->
+  <polygon points="256,154 232,248 256,274 280,248" fill="#050712" stroke="#6fffe9" stroke-width="5"/>
+  <!-- Laser beams -->
+  <rect x="200" y="62" width="8" height="44" rx="4" fill="#6fffe9" filter="url(#glow)"/>
+  <rect x="304" y="62" width="8" height="44" rx="4" fill="#6fffe9" filter="url(#glow)"/>
+</svg>
